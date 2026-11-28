@@ -76,9 +76,14 @@ public struct PrintingOption: Identifiable, Decodable, Sendable {
     /// top level image and has no face 1.
     public func faceImageURL(_ faceIndex: Int,
                              quality: FaceImageQuality = .large) -> URL? {
+        // Adventure, split and flip cards list their halves in
+        // card_faces but carry one image for the whole card at the
+        // top level, so a face without its own image falls through
+        // to the top level image (front only).
         let uris: ImageURIs?
-        if let faces = cardFaces, faces.indices.contains(faceIndex) {
-            uris = faces[faceIndex].imageURIs
+        if let faces = cardFaces, faces.indices.contains(faceIndex),
+           let own = faces[faceIndex].imageURIs {
+            uris = own
         } else if faceIndex == 0 {
             uris = imageURIs ?? cardFaces?.first?.imageURIs
         } else {
