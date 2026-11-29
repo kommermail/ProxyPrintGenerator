@@ -1,0 +1,11 @@
+<!-- Fetches Microsoft's Windows SDK build tools (MakeAppx and SignTool)
+     from NuGet, so the full Windows SDK doesn't need installing.
+     package-store.ps1 runs "dotnet restore" on this; it builds nothing. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageDownload Include="Microsoft.Windows.SDK.BuildTools" Version="[10.0.28000.2526]" />
+  </ItemGroup>
+</Project>

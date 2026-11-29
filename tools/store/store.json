@@ -1,0 +1,6 @@
+{
+  "_comment": "The app's identity in the Microsoft Store. Copy the three values from Partner Center > your app > Product management > Product identity. Until then the placeholders below make a package you can only test on this PC.",
+  "Name": "ProxyPrintGenerator.Test",
+  "Publisher": "CN=ProxyPrintGenerator Test",
+  "PublisherDisplayName": "ProxyPrintGenerator"
+}

@@ -29,8 +29,11 @@ public static class PrinterSetup
     {
         var maker = DriverDownloads.MakerFor(p.Model) ?? DriverDownloads.MakerFor(p.Maker);
 
-        // A driver on the app's list downloads by itself.
+        // A driver on the app's list downloads by itself, except in the
+        // Microsoft Store copy: Store apps may not download and install
+        // other programs, so there the person downloads it (below).
         DriverPackage? pkg = null;
+        if (!StorePackage.IsPackaged)
         try
         {
             say("Checking the app's driver list (GitHub)…");

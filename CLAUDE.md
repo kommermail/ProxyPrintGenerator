@@ -66,6 +66,10 @@ Both apps read the release notes in their update window: the first line is the s
 
 The GitHub CLI (`gh`) is signed in on both computers for the upload steps.
 
+### Microsoft Store (Windows)
+
+The Windows app is also an MSIX package for the Microsoft Store: `powershell -ExecutionPolicy Bypass -File tools\store\package-store.ps1` makes `..\release\ProxyPrintGenerator-<version>.msix` to upload in Partner Center. Its identity is in `tools\store\store.json`. When running from the package (`StorePackage.IsPackaged`), the GitHub updater and the driver-list auto-download are off. Full steps in `STORE.md`.
+
 ## Promises the app makes (keep them true)
 
 These are in both readmes; change the readmes if the behavior changes.

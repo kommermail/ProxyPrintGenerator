@@ -23,6 +23,8 @@ public static class UpdatePrompts
     /// At launch: tidy up after an update, ask once, then check if allowed.
     public static async void OnStartup()
     {
+        // The Microsoft Store copy is updated by the Store, never from GitHub.
+        if (StorePackage.IsPackaged) return;
         Updater.CleanUpAfterUpdate();
         var settings = UpdateSettings.Load();
         if (settings.CheckAtStartup == null)

@@ -68,6 +68,13 @@ public sealed class LibraryView : UserControl
     /// Under the version: check GitHub now, and the launch check switch.
     private static FrameworkElement UpdateControls()
     {
+        // The Microsoft Store copy: the Store keeps it up to date.
+        if (StorePackage.IsPackaged)
+            return new OutlinedText
+            {
+                Text = "Updates come from the Microsoft Store.", Size = 16, HorizontalAlignment = HorizontalAlignment.Center,
+                Margin = new Thickness(0, 0, 0, 8),
+            };
         var panel = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 8) };
         var check = new Button { HorizontalAlignment = HorizontalAlignment.Center, ToolTip = "Ask GitHub whether a newer version is out" };
         check.SetResourceReference(StyleProperty, "LeatherButton");
